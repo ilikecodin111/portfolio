@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jax | Roblox Developer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #08090d;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #5865f2;
+            opacity: 0.08;
+            filter: blur(150px);
+            border-radius: 50%;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 8%;
+
+            background: rgba(8, 9, 13, 0.75);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #5865f2;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 100px 20px 50px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .tag {
+            display: inline-block;
+
+            padding: 8px 15px;
+
+            border: 1px solid rgba(88,101,242,0.4);
+            background: rgba(88,101,242,0.08);
+
+            border-radius: 50px;
+
+            color: #8f99ff;
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 9vw, 110px);
+            font-weight: 900;
+            letter-spacing: -5px;
+            line-height: 0.95;
+        }
+
+        .hero h1 span {
+            color: #5865f2;
+        }
+
+        .hero p {
+            margin: 30px auto;
+
+            max-width: 650px;
+
+            color: #9b9da7;
+
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 14px 25px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .primary {
+            background: #5865f2;
+            color: white;
+        }
+
+        .primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(88,101,242,0.3);
+        }
+
+        .secondary {
+            border: 1px solid #292c36;
+            color: #ddd;
+        }
+
+        .secondary:hover {
+            background: #151720;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 110px 25px;
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-title small {
+            color: #5865f2;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .section-title p {
+            color: #8d909b;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .about-text {
+            color: #a3a5ae;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .about-text strong {
+            color: white;
+        }
+
+        .about-text em {
+            color: #8f99ff;
+            font-style: normal;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 18px;
+
+            background: #101218;
+            border: 1px solid #20232c;
+
+            border-radius: 10px;
+
+            color: #ddd;
+
+            transition: 0.25s;
+        }
+
+        .skill:hover {
+            transform: translateY(-3px);
+            border-color: #5865f2;
+            background: #12141c;
+        }
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        .project {
+            background: #0d0f14;
+
+            border: 1px solid #20232c;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            border-color: #5865f2;
+        }
+
+        .project-info {
+            padding: 30px;
+        }
+
+        .project-info h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #9295a0;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tags span {
+            padding: 7px 11px;
+
+            background: #171922;
+
+            border-radius: 6px;
+
+            color: #aaa;
+
+            font-size: 12px;
+        }
+
+        /* =========================
+           IMAGE GALLERY
+        ========================= */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+
+            padding: 12px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 280px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.02);
+            filter: brightness(1.15);
+        }
+
+        /* =========================
+           PRICING
+        ========================= */
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .price-card {
+            background: #101218;
+
+            border: 1px solid #20232c;
+
+            border-radius: 12px;
+
+            padding: 30px;
+
+            transition: 0.25s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-4px);
+            border-color: #5865f2;
+        }
+
+        .price-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .price-card p {
+            color: #8f919b;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            text-align: center;
+
+            background: linear-gradient(
+                145deg,
+                #10121a,
+                #0b0d12
+            );
+
+            border: 1px solid #20232c;
+
+            border-radius: 20px;
+
+            padding: 70px 30px;
+        }
+
+        .contact h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: #9295a0;
+            margin-bottom: 30px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+
+            padding: 40px;
+
+            color: #555963;
+
+            border-top: 1px solid #171920;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            nav div:last-child {
+                display: none;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 230px;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            JAX<span>.</span>
+        </div>
+
+        <div>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                ROBLOX SCRIPTER & SYSTEMS DEVELOPER
+            </div>
+
+            <h1>
+                I BUILD<br>
+                <span>SYSTEMS.</span>
+            </h1>
+
+            <p>
+                I'm Jax, a Roblox developer focused on creating
+                gameplay systems, weapons, mechanics and interactive
+                experiences using Luau.
+            </p>
+
+            <div class="buttons">
+
+                <a class="button primary" href="#work">
+                    View My Work
+                </a>
+
+                <a class="button secondary" href="#contact">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ABOUT
+    ========================= -->
+
+    <section id="about">
+
+        <div class="section-title">
+
+            <small>01 — About</small>
+
+            <h2>Who I am</h2>
+
+            <p>
+                A little bit about the person behind the code.
+            </p>
+
+        </div>
+
+
+        <div class="about">
+
+            <div class="about-text">
+
+                <p>
+                    Hello! I'm <strong>Jax</strong>. I'm probably
+                    younger than you think, but don't let that fool
+                    you — I'm here to build, find besto friendos that are into roblox game creation and hopefully
+                    help you with whatever you're working on.
+                </p>
+
+                <br>
+
+                <p>
+                    If you're looking at my portfolio, there's a
+                    pretty good chance you're thinking about hiring
+                    me or getting me to build something for your
+                    Roblox project. I'm always down to help with
+                    systems, mechanics, scripting, or whatever
+                    weird idea you've come up with.
+                </p>
+
+                <br>
+
+                <p>
+                    I'm also <strong>100% trustworthy.</strong>
+                    I mean, I spelt <strong>"you're"</strong>
+                    correctly, so clearly I'm a
+                    <em>fancy pants</em>. ))
+                </p>
+
+                <br>
+
+                <p>
+                    I take my work seriously, even if I don't take
+                    myself too seriously. I like making things that
+                    actually work, look good, and are fun to use.
+                </p>
+
+            </div>
+
+
+            <div class="skills">
+
+                <div class="skill">⚙️ Luau / Lua</div>
+                <div class="skill">🔫 Weapon Systems</div>
+                <div class="skill">🎮 Gameplay Systems</div>
+                <div class="skill">🖥️ UI Systems</div>
+                <div class="skill">🤖 NPC / AI</div>
+                <div class="skill">🏃 Movement</div>
+                <div class="skill">💰 Shops / Economy</div>
+                <div class="skill">🛠️ Custom Mechanics</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WORK
+    ========================= -->
+
+    <section id="work">
+
+        <div class="section-title">
+
+            <small>02 — Projects</small>
+
+            <h2>Featured Work</h2>
+
+            <p>
+                A selection of systems and mechanics I've worked on.
+            </p>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="gallery">
+
+                <img src="gun1.png" alt="Gun System Screenshot">
+                <img src="gun2.png" alt="Gun System Screenshot">
+                <img src="gun3.png" alt="Gun System Screenshot">
+                <img src="gun4.png" alt="Gun System Screenshot">
+
+            </div>
+
+
+            <div class="project-info">
+
+                <h3>Advanced Gun System</h3>
+
+                <p>
+                    A custom Roblox weapon system featuring
+                    realistic weapon mechanics, aiming, recoil,
+                    ammunition handling, reloading, effects and
+                    customizable weapon behaviour.
+                </p>
+
+                <div class="tags">
+
+                    <span>Luau</span>
+                    <span>Raycasting</span>
+                    <span>ADS</span>
+                    <span>Recoil</span>
+                    <span>Reloading</span>
+                    <span>VFX</span>
+                    <span>Viewmodels</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PRICING
+    ========================= -->
+
+    <section id="pricing">
+
+        <div class="section-title">
+
+            <small>03 — Services</small>
+
+            <h2>Pricing</h2>
+
+            <p>
+                Starting prices. Final pricing depends on complexity.
+            </p>
+
+        </div>
+
+
+        <div class="pricing">
+
+            <div class="price-card">
+
+                <h3>Simple</h3>
+
+                <div class="price">
+                    $3+ or 150 RBX~
+                </div>
+
+                <p>
+                    Small scripts, fixes, simple mechanics
+                    and straightforward systems.
+                </p>
+
+            </div>
+
+
+            <div class="price-card">
+
+                <h3>Intermediate</h3>
+
+                <div class="price">
+                    $6+ or 450 RBX~
+                </div>
+
+                <p>
+                    Larger systems, gameplay mechanics,
+                    UI functionality and more involved work.
+                </p>
+
+            </div>
+
+
+            <div class="price-card">
+
+                <h3>Complex</h3>
+
+                <div class="price">
+                    $10 or 800 RBX - Negotiable
+                </div>
+
+                <p>
+                    Large systems, complete mechanics and
+                    long-term development work.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section id="contact">
+
+        <div class="contact">
+
+            <h2>Let's work together.</h2>
+
+            <p>
+                Have a Roblox project or system you need built?
+                Feel free to contact me.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    class="button primary"
+                    href="https://discord.gg/nRvaHQEcJS"
+                    target="_blank"
+                >
+                    Discord
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        © 2026 Jax — Coolest Best Awesomest Most Handsome Roblox Developer
+
+    </footer>
+
+
+    <script>
+
+        /* Open project images when clicked */
+
+        document.querySelectorAll(".gallery img").forEach(image => {
+
+            image.addEventListener("click", () => {
+
+                window.open(image.src, "_blank");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
